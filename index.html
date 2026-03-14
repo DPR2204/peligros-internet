@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet y sus Hijos — Guía para Padres</title>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#1a1a2e;line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:#2563eb;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,26,46,0.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #e63946}
+  .nav-brand{color:#e2b04a;font-weight:800;font-size:0.85rem}
+  .nav-links{display:flex;gap:6px;overflow-x:auto}
+  .nav-links a{color:#a8c5e2;font-size:0.7rem;padding:4px 8px;border-radius:12px;white-space:nowrap;transition:all 0.2s}
+  .nav-links a:hover,.nav-links a.active{background:#e63946;color:white;text-decoration:none}
+  .hero{min-height:100vh;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:80px 24px 60px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(230,57,70,0.08) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(37,99,235,0.06) 0%,transparent 50%);animation:heroGlow 15s ease-in-out infinite}
+  @keyframes heroGlow{0%,100%{transform:translate(0,0)}50%{transform:translate(-3%,-3%)}}
+  .hero>*{position:relative;z-index:1}
+  .hero-shield{font-size:4rem;margin-bottom:20px}
+  .hero h1{font-size:clamp(2.5rem,8vw,4rem);font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:12px}
+  .hero .subtitle{font-size:clamp(1rem,3vw,1.3rem);color:#e2b04a;font-weight:300;margin-bottom:30px}
+  .hero-divider{width:60px;height:4px;background:#e63946;border-radius:2px;margin:0 auto 30px}
+  .hero-quote{font-size:clamp(0.9rem,2.5vw,1.1rem);color:#a8c5e2;font-style:italic;max-width:460px;line-height:1.6;margin-bottom:20px}
+  .hero-meta{font-size:0.85rem;color:#7fa8c9}
+  .hero-badge{margin-top:20px;padding:8px 16px;background:rgba(255,255,255,0.08);border-radius:20px;font-size:0.75rem;color:#7fa8c9;border:1px solid rgba(255,255,255,0.1)}
+  .hero-scroll{position:absolute;bottom:30px;animation:bounce 2s infinite;font-size:1.5rem;color:#7fa8c9}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+  section{padding:60px 20px;max-width:800px;margin:0 auto}
+  section.dark{max-width:100%;background:#1a1a2e;color:white}
+  section.dark .inner{max-width:800px;margin:0 auto}
+  section.alt{max-width:100%;background:#f8fafc}
+  section.alt .inner{max-width:800px;margin:0 auto}
+  section.danger{max-width:100%;background:#fef2f2}
+  section.danger .inner{max-width:800px;margin:0 auto}
+  .section-tag{display:inline-block;padding:4px 12px;background:#e63946;color:white;border-radius:12px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+  .section-title{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;color:#e63946;line-height:1.15;margin-bottom:8px}
+  .dark .section-title{color:#e2b04a}
+  .section-line{height:3px;width:60px;background:linear-gradient(to right,#e63946,transparent);margin-bottom:16px}
+  .dark .section-line{background:linear-gradient(to right,#e2b04a,transparent)}
+  .section-intro{font-size:1rem;color:#555;margin-bottom:24px;line-height:1.7}
+  .dark .section-intro{color:#a8c5e2}
+  .box{border-radius:12px;padding:16px 20px;margin:16px 0}
+  .box-red{background:#fef2f2;border-left:4px solid #e63946}
+  .box-blue{background:#eff6ff;border-left:4px solid #2563eb}
+  .box-green{background:#f0fdf4;border-left:4px solid #16a34a}
+  .box-yellow{background:#fffbeb;border-left:4px solid #d97706}
+  .box-purple{background:#faf5ff;border-left:4px solid #7c3aed}
+  .box-dark{background:#1a1a2e;color:white;border-left:4px solid #e63946}
+  .box-dark .label{color:#e2b04a;font-weight:700}
+  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+  .stat-card{background:white;border-radius:12px;padding:20px 16px;text-align:center;border:1px solid #fee2e2;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+  .stat-num{font-size:1.8rem;font-weight:900;color:#e63946;line-height:1;margin-bottom:6px}
+  .stat-label{font-size:0.8rem;color:#666}
+  .stat-source{font-size:0.65rem;color:#aaa;margin-top:4px}
+  .app-card{display:flex;gap:14px;align-items:flex-start;padding:16px;background:white;border-radius:12px;margin-bottom:12px;border:1px solid #e5e7eb;box-shadow:0 1px 4px rgba(0,0,0,0.04);transition:transform 0.2s,box-shadow 0.2s}
+  .app-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+  .app-logo{width:48px;height:48px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .app-logo img{width:32px;height:32px}
+  .app-info{flex:1}
+  .app-name{font-weight:700;font-size:1rem;margin-bottom:2px}
+  .app-parent{font-size:0.85rem;color:#666;margin-bottom:4px}
+  .app-danger{font-size:0.85rem;color:#1a1a2e}
+  .risk-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:0.7rem;font-weight:700;color:white;margin-top:6px}
+  .risk-critical{background:#dc2626}
+  .risk-high{background:#ea580c}
+  .risk-medium{background:#d97706}
+  .age-card{border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid}
+  .age-card h3{font-size:1.1rem;margin-bottom:10px}
+  .age-6{background:#eff6ff;border-color:#93c5fd}.age-6 h3{color:#1d4ed8}
+  .age-10{background:#fffbeb;border-color:#fcd34d}.age-10 h3{color:#b45309}
+  .age-13{background:#fef2f2;border-color:#fca5a5}.age-13 h3{color:#b91c1c}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+  .pipeline{display:flex;align-items:center;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:8px}
+  .pipeline-step{background:#fee2e2;padding:10px 12px;border-radius:8px;text-align:center;font-size:0.8rem;font-weight:600;flex:1;min-width:100px}
+  .pipeline-arrow{font-size:1.2rem;color:#e63946;padding:0 4px;flex-shrink:0}
+  .pipeline-step:last-child{background:#dc2626;color:white}
+  .video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+  .video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px}
+  .accordion{margin:12px 0}
+  .accordion-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:white;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;font-weight:700;font-size:0.95rem;transition:all 0.2s}
+  .accordion-header:hover{background:#f8fafc}
+  .accordion-header .arrow{transition:transform 0.3s;font-size:1.2rem;color:#999}
+  .accordion-header.open .arrow{transform:rotate(180deg)}
+  .accordion-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease;padding:0 18px}
+  .accordion-body.open{max-height:2000px;padding:14px 18px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 10px 10px}
+  .gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+  .gloss-item{padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:0.85rem}
+  .gloss-term{font-weight:700;color:#e63946}
+  .action-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+  .action-num{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:0.9rem}
+  .num-red{background:#e63946}.num-blue{background:#2563eb}.num-green{background:#16a34a}
+  .tool-card{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:12px;background:white}
+  .tool-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .tool-name{font-weight:800;font-size:1rem}
+  .tool-price{color:#16a34a;font-weight:700;font-size:0.85rem}
+  .checklist li{list-style:none;padding:6px 0 6px 28px;position:relative;font-size:0.9rem}
+  .checklist li::before{content:'⚠';position:absolute;left:0;top:6px}
+  .config-card{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#f8fafc;border-radius:10px;margin-bottom:8px}
+  .config-logo{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+  .config-logo img{width:24px;height:24px}
+  .emergency{background:#dc2626;color:white;border-radius:12px;padding:24px;text-align:center;margin:24px 0}
+  .emergency h3{font-size:1.2rem;margin-bottom:8px}
+  .site-footer{background:#1a1a2e;color:#7fa8c9;padding:40px 20px;text-align:center}
+  .footer-quote{font-size:clamp(1rem,3vw,1.3rem);color:#e2b04a;font-style:italic;max-width:500px;margin:0 auto 20px;line-height:1.6}
+  .fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+  .source{font-size:0.7rem;color:#9ca3af;margin-top:4px}
+  .dark .source{color:#6b7280}
+  small{font-size:0.8rem;color:#6b7280}
+  .text-red{color:#e63946}
+  .text-center{text-align:center}
+  .mt-sm{margin-top:12px}.mt-md{margin-top:20px}
+  .mb-sm{margin-bottom:12px}.mb-md{margin-bottom:20px}
+  ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f1f1f1}::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
+
+  /* Myth vs Reality cards */
+  .myth-card{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+  .myth-side{padding:16px 20px;font-size:0.9rem;line-height:1.5}
+  .myth-label{font-weight:800;font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  .myth-myth{background:#fef2f2;border-left:4px solid #e63946}
+  .myth-myth .myth-label{color:#e63946}
+  .myth-reality{background:#f0fdf4;border-left:4px solid #16a34a}
+  .myth-reality .myth-label{color:#16a34a}
+  @media(max-width:640px){.myth-card{grid-template-columns:1fr}}
+
+  /* WhatsApp risks */
+  .wa-risk{display:flex;gap:12px;align-items:flex-start;padding:14px;background:white;border-radius:10px;margin-bottom:10px;border:1px solid #e5e7eb}
+  .wa-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px}
+  .wa-text{flex:1;font-size:0.9rem}
+  .wa-config{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f0fdf4;border-radius:8px;margin-bottom:6px;font-size:0.9rem;border:1px solid #bbf7d0}
+  .wa-config-label{font-weight:600;color:#1a1a2e}
+  .wa-config-value{color:#16a34a;font-weight:700;font-size:0.85rem}
+
+  /* Grooming simulator */
+  .sim-container{max-width:440px;margin:0 auto;background:#e5ddd5;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.15);color:#1a1a2e}
+  .sim-header{background:#075e54;color:white;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .sim-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .sim-name-wrap{flex:1}
+  .sim-name{font-weight:700;font-size:0.95rem}
+  .sim-status{font-size:0.75rem;opacity:0.7}
+  .sim-messages{padding:16px;min-height:120px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column}
+  .sim-bubble{max-width:82%;padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:0.9rem;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity 0.4s,transform 0.4s}
+  .sim-bubble.visible{opacity:1;transform:translateY(0)}
+  .sim-bubble.predator{background:white;border-radius:0 8px 8px 8px;align-self:flex-start;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+  .sim-bubble.child{background:#dcf8c6;border-radius:8px 0 8px 8px;align-self:flex-end;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+  .sim-tactic{background:#fef2f2;border-left:3px solid #e63946;padding:8px 12px;border-radius:0 8px 8px 0;font-size:0.8rem;color:#b91c1c;font-weight:600;margin-bottom:10px;opacity:0;transform:translateX(-10px);transition:opacity 0.3s 0.2s,transform 0.3s 0.2s}
+  .sim-tactic.visible{opacity:1;transform:translateX(0)}
+  .sim-footer{padding:12px 16px;background:#f0f0f0;border-top:1px solid #ddd}
+  .sim-btn{display:block;width:100%;padding:12px;background:#075e54;color:white;border:none;border-radius:8px;font-size:0.95rem;font-weight:700;cursor:pointer;transition:background 0.2s}
+  .sim-btn:hover{background:#064e46}
+  .sim-btn:disabled{background:#999;cursor:not-allowed}
+  .sim-progress{display:flex;gap:5px;justify-content:center;margin-top:10px}
+  .sim-dot{width:8px;height:8px;border-radius:50%;background:#ccc;transition:background 0.3s}
+  .sim-dot.active{background:#075e54}
+  .sim-dot.done{background:#e63946}
+  .sim-alert{background:#dc2626;color:white;border-radius:12px;padding:24px;text-align:center;margin-top:20px;font-weight:700;display:none}
+  .sim-alert.visible{display:block;animation:simPulse 0.5s ease}
+  @keyframes simPulse{0%{transform:scale(0.95);opacity:0}100%{transform:scale(1);opacity:1}}
+  .sim-alert p{font-size:1.1rem;margin-bottom:8px}
+  .sim-alert small{color:rgba(255,255,255,0.85);font-weight:400}
+
+  /* Guatemala section */
+  .gt-card{background:white;border-radius:12px;padding:18px 20px;margin-bottom:12px;border:1px solid #e5e7eb;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+  .gt-card h4{font-size:1rem;margin-bottom:8px;color:#1a1a2e}
+  .gt-card ul{padding-left:18px;font-size:0.9rem}
+  .gt-card li{margin-bottom:4px}
+  .gt-flag{font-size:1.6rem;margin-right:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-brand">🛡 GUIA PADRES</div><div class="nav-links"><a href="#mitos">Mitos</a><a href="#edad">Edades</a><a href="#apps">Apps</a><a href="#whatsapp">WhatsApp</a><a href="#peligros">Peligros</a><a href="#simulador">Simulador</a><a href="#ia">IA</a><a href="#senales">Señales</a><a href="#guatemala">Guatemala</a><a href="#accion">Acción</a></div></nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-shield">🛡️</div>
+  <h1>INTERNET<br>Y SUS HIJOS</h1>
+  <div class="subtitle">Guía práctica para padres en la era digital</div>
+  <div class="hero-divider"></div>
+  <p class="hero-quote">"El internet no es el enemigo. La ignorancia sí lo es.<br>La mejor protección es SABER lo que ellos ya saben."</p>
+  <p class="hero-meta">Guía para padres de familia | 2025</p>
+  <div class="hero-badge">📋 Todos los datos respaldados por fuentes académicas verificadas</div>
+  <div class="hero-scroll">⌄</div>
+</header>
+
+<section id="porque" class="fade-in">
+  <span class="section-tag">Introducción</span>
+  <h2 class="section-title">¿Por qué esta guía?</h2>
+  <div class="section-line"></div>
+  <p class="section-intro">La brecha entre usted y sus hijos no es la típica rebeldía adolescente. Es un abismo civilizacional. Ellos crecieron en un mundo digital que usted ni siquiera sabe que existe. Pero el internet también es una herramienta extraordinaria. <strong>El objetivo no es eliminarlo — es entenderlo.</strong></p>
+  <div class="grid-2">
+    <div class="box box-green"><h4 style="color:#16a34a">✅ Lo que internet hace BIEN</h4><ul style="padding-left:18px;font-size:0.9rem"><li>Acceso a educación de clase mundial</li><li>Desarrollo de habilidades creativas</li><li>Conexión con comunidades positivas</li><li>Herramientas de productividad</li></ul></div>
+    <div class="box box-red"><h4 style="color:#e63946">⚠️ Lo que puede salir mal SIN supervisión</h4><ul style="padding-left:18px;font-size:0.9rem"><li>Contacto con depredadores sexuales</li><li>Exposición a contenido violento o extremista</li><li>Deterioro de la salud mental</li><li>Radicalización ideológica gradual</li></ul></div>
+  </div>
+  <div class="box box-yellow mt-md"><strong style="color:#d97706">DATO CLAVE:</strong> La capacidad de atención frente a pantallas bajó de <strong>2.5 minutos</strong> en 2004 a <strong>47 segundos</strong> hoy.<div class="source">Fuente: Gloria Mark, PhD, UC Irvine — <em>Attention Span</em> (2023).</div></div>
+</section>
+
+<!-- ========== NUEVA SECCIÓN: MITOS VS REALIDAD ========== -->
+<section id="mitos" class="alt"><div class="inner fade-in">
+  <span class="section-tag">Derribando mitos</span>
+  <h2 class="section-title">Mitos vs. Realidad</h2>
+  <div class="section-line"></div>
+  <p class="section-intro">Estas son las frases que más se repiten entre padres. Cada una es un punto ciego que los depredadores conocen y explotan.</p>
+
+  <div class="myth-card fade-in">
+    <div class="myth-side myth-myth"><div class="myth-label">❌ Mito</div>"Mi hijo es muy chiquito para eso"</div>
+    <div class="myth-side myth-reality"><div class="myth-label">✅ Realidad</div>La edad promedio de primera exposición a pornografía es <strong>11 años</strong>. Roblox tiene <strong>40% de usuarios menores de 13</strong>.<div class="source">Fuentes: APA (2017); Roblox Corp. (2024)</div></div>
+  </div>
+
+  <div class="myth-card fade-in">
+    <div class="myth-side myth-myth"><div class="myth-label">❌ Mito</div>"Solo juega, no habla con nadie"</div>
+    <div class="myth-side myth-reality"><div class="myth-label">✅ Realidad</div>Roblox, Fortnite y Minecraft tienen <strong>chat en vivo con desconocidos</strong>. Discord es la puerta de entrada a comunidades sin supervisión.</div>
+  </div>
+
+  <div class="myth-card fade-in">
+    <div class="myth-side myth-myth"><div class="myth-label">❌ Mito</div>"Yo le reviso el teléfono y no hay nada"</div>
+    <div class="myth-side myth-reality"><div class="myth-label">✅ Realidad</div>Apps disfrazadas de calculadora, historial borrado, cuentas alternas, navegadores privados. <strong>Lo que usted no ve no significa que no existe.</strong></div>
+  </div>
+
+  <div class="myth-card fade-in">
+    <div class="myth-side myth-myth"><div class="myth-label">❌ Mito</div>"Eso solo pasa en Estados Unidos"</div>
+    <div class="myth-side myth-reality"><div class="myth-label">✅ Realidad</div>La sextorsión es <strong>global</strong>. Guatemala no tiene estadísticas porque <strong>no se reporta</strong>, no porque no pase.</div>
+  </div>
+
+  <div class="myth-card fade-in">
+    <div class="myth-side myth-myth"><div class="myth-label">❌ Mito</div>"Si le quito el teléfono se soluciona"</div>
+    <div class="myth-side myth-reality"><div class="myth-label">✅ Realidad</div>Se conectan desde dispositivos de amigos, la escuela, tablets viejas. <strong>La solución es educación, no prohibición.</strong></div>
+  </div>
+
+  <div class="myth-card fade-in">
+    <div class="myth-side myth-myth"><div class="myth-label">❌ Mito</div>"WhatsApp es seguro porque es solo mensajes"</div>
+    <div class="myth-side myth-reality"><div class="myth-label">✅ Realidad</div>Grupos escolares circulan stickers explícitos, se comparten links a contenido extremo, y <strong>los estados son públicos por defecto</strong>.</div>
+  </div>
+
+  <div class="box box-dark mt-md"><p><span class="label">💡 REFLEXIÓN:</span> Cada mito es una puerta abierta. Si usted cree que "eso no le pasa a mi hijo," está exactamente donde el depredador quiere que esté.</p></div>
+</div></section>
+
+<section class="dark"><div class="inner fade-in">
+  <span class="section-tag" style="background:#e2b04a;color:#1a1a2e">Video recomendado</span>
+  <h2 class="section-title">Mire esto antes de continuar</h2><div class="section-line"></div>
+  <p class="section-intro">Tómese unos minutos para ver este video. Le dará contexto visual de lo que sus hijos enfrentan en línea.</p>
+  <div class="video-container"><iframe src="https://www.youtube.com/embed/qJdz_QHWB6w?si=QfVKNl4XP3wtdswE" title="Video sobre peligros de internet" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen loading="lazy"></iframe></div>
+</div></section>
+
+<section id="edad" class="fade-in">
+  <span class="section-tag">Por edad</span>
+  <h2 class="section-title">Entienda a su hijo por edad</h2><div class="section-line"></div>
+  <p class="section-intro">Los riesgos varían drásticamente según la edad. La AAP enfatiza que no existe un límite universal de pantalla — lo importante es contenido, contexto y comunicación.</p>
+  <div class="age-card age-6 fade-in"><h3>🧒 6-9 AÑOS: Curiosidad sin filtro</h3><div class="grid-2"><div><strong>Riesgos:</strong><ul style="padding-left:18px;font-size:0.9rem"><li>Contenido inapropiado accidental</li><li>Contacto con desconocidos en juegos</li><li>Sobreestimulación temprana</li></ul></div><div><strong>Supervisión: TOTAL</strong><ul style="padding-left:18px;font-size:0.9rem"><li>Sin pantallas antes de 18 meses</li><li>2-5 años: Máximo 1 hora/día</li><li>6+: Co-visualización activa</li></ul><div class="source">Fuente: AAP 5Cs Framework (2026)</div></div></div></div>
+  <div class="age-card age-10 fade-in"><h3>👦 10-12 AÑOS: Quieren independencia digital</h3><div class="grid-2"><div><strong>Riesgos:</strong><ul style="padding-left:18px;font-size:0.9rem"><li>Inicio de grooming (65% reciben invitaciones a chats privados)</li><li>Brainrot / contenido sin valor</li><li>Primer celular = exposición sin filtro</li></ul><div class="source">Fuente: Thorn (2022)</div></div><div><strong>Supervisión: ALTO + CONVERSACIÓN</strong><ul style="padding-left:18px;font-size:0.9rem"><li>Control parental activo</li><li>Dispositivo fuera del cuarto por la noche</li><li>Revisión semanal de apps</li></ul></div></div></div>
+  <div class="age-card age-13 fade-in"><h3>🧑 13-16 AÑOS: Vida digital completa</h3><div class="grid-2"><div><strong>Riesgos:</strong><ul style="padding-left:18px;font-size:0.9rem"><li>Sextorsión (1 de cada 5 adolescentes)</li><li>Radicalización por algoritmos</li><li>Depresión (3+ hrs = doble de riesgo)</li><li>Pornografía (exposición promedio: 11-13 años)</li></ul><div class="source">Fuentes: Thorn (2024); JAMA Psychiatry (2019); APA (2017)</div></div><div><strong>Supervisión: MONITOREO + CONFIANZA</strong><ul style="padding-left:18px;font-size:0.9rem"><li>Monitoreo inteligente (alertas, no espionaje)</li><li>Conversaciones regulares</li><li>Reglas negociadas juntos</li><li>Modelar buen uso de tecnología</li></ul></div></div></div>
+</section>
+
+<section id="apps" class="alt"><div class="inner">
+  <span class="section-tag">Apps</span>
+  <h2 class="section-title">Lo que su hijo ve vs. lo que usted ve</h2><div class="section-line"></div>
+  <p class="section-intro">Estas son las apps que sus hijos probablemente ya tienen. Conozca los riesgos reales.</p>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:#e63946"><img src="https://cdn.simpleicons.org/roblox/white" alt="Roblox"></div><div class="app-info"><div class="app-name">Roblox</div><div class="app-parent">Usted ve: Un juego de bloques coloridos</div><div class="app-danger"><strong>Su hijo puede:</strong> Chatear con adultos desconocidos, ser captado. Reportes de explotación: de 675 (2019) a 24,522 (2024).</div><span class="risk-badge risk-critical">MUY ALTO</span> <small>100M+ diarios; 40% &lt;13 años</small></div></div>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:#5865f2"><img src="https://cdn.simpleicons.org/discord/white" alt="Discord"></div><div class="app-info"><div class="app-name">Discord</div><div class="app-parent">Usted ve: App para hablar con amigos de juegos</div><div class="app-danger"><strong>Su hijo puede:</strong> Unirse a servidores con contenido extremo, recibir mensajes privados de adultos, chat de voz sin filtro.</div><span class="risk-badge risk-critical">MUY ALTO</span> <small>150M+ mensuales</small></div></div>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:#FFFC00"><img src="https://cdn.simpleicons.org/snapchat/000000" alt="Snapchat"></div><div class="app-info"><div class="app-name">Snapchat</div><div class="app-parent">Usted ve: App para enviar fotos graciosas</div><div class="app-danger"><strong>Su hijo puede:</strong> Enviar fotos "que desaparecen" (se pueden capturar), compartir ubicación en tiempo real. ~10,000 reportes de sextorsión AL MES.</div><span class="risk-badge risk-critical">MUY ALTO</span><div class="source">Fuente: NM AG v. Snap Inc. (2024)</div></div></div>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:#000"><img src="https://cdn.simpleicons.org/tiktok/white" alt="TikTok"></div><div class="app-info"><div class="app-name">TikTok</div><div class="app-parent">Usted ve: Videos cortos de bailes</div><div class="app-danger"><strong>Su hijo puede:</strong> Ser dirigido por algoritmos a contenido sexual, violento o extremista. Challenges peligrosos.</div><span class="risk-badge risk-high">ALTO</span> <small>63% de teens lo usan</small></div></div>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)"><img src="https://cdn.simpleicons.org/instagram/white" alt="Instagram"></div><div class="app-info"><div class="app-name">Instagram</div><div class="app-parent">Usted ve: Red social de fotos bonitas</div><div class="app-danger"><strong>Su hijo puede:</strong> Compararse con imágenes editadas, acceder a contenido pro-anorexia. 32% de chicas se sienten peor sobre su cuerpo.</div><span class="risk-badge risk-high">ALTO</span></div></div>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:#26A5E4"><img src="https://cdn.simpleicons.org/telegram/white" alt="Telegram"></div><div class="app-info"><div class="app-name">Telegram</div><div class="app-parent">Usted ve: App de mensajería</div><div class="app-danger"><strong>Su hijo puede:</strong> Unirse a grupos anónimos de hasta 200K miembros, contenido ilegal, mensajes autodestructivos.</div><span class="risk-badge risk-critical">MUY ALTO</span></div></div>
+
+  <div class="app-card fade-in"><div class="app-logo" style="background:#FF0000"><img src="https://cdn.simpleicons.org/youtube/white" alt="YouTube"></div><div class="app-info"><div class="app-name">YouTube</div><div class="app-parent">Usted ve: Videos educativos</div><div class="app-danger"><strong>Su hijo puede:</strong> Ser radicalizado por algoritmos de recomendación. 90% de adolescentes lo usan.</div><span class="risk-badge risk-medium">MEDIO-ALTO</span></div></div>
+
+  <div class="box box-dark mt-md fade-in"><p><span class="label">⚠️ FUNCIÓN CLAVE:</span> "Fotos de ver una sola vez" (Snapchat, Instagram, WhatsApp). Su hijo puede enviar fotos que supuestamente se autodestruyen. <strong>ESTO ES FALSO.</strong> Se puede capturar con otro dispositivo. Los depredadores lo saben y lo explotan.</p></div>
+</div></section>
+
+<!-- ========== NUEVA SECCIÓN: WHATSAPP ========== -->
+<section id="whatsapp" class="danger"><div class="inner fade-in">
+  <span class="section-tag">Atención especial</span>
+  <h2 class="section-title" style="display:flex;align-items:center;gap:10px"><span style="background:#25D366;width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><img src="https://cdn.simpleicons.org/whatsapp/white" alt="WhatsApp" style="width:28px;height:28px"></span> WhatsApp: El internet invisible</h2>
+  <div class="section-line"></div>
+  <p class="section-intro">En Guatemala, <strong>WhatsApp ES el internet</strong>. No es "solo mensajes" — es la plataforma donde circula todo. Merece tratamiento de sección completa porque es probablemente la app que usted <strong>menos vigila</strong> y la que <strong>más riesgos tiene</strong>.</p>
+
+  <h3 style="color:#e63946;margin-bottom:12px">🚩 Los riesgos que usted no ve</h3>
+
+  <div class="wa-risk fade-in">
+    <div class="wa-icon">💬</div>
+    <div class="wa-text"><strong>Grupos escolares sin control.</strong> Stickers explícitos, videos violentos y contenido sexual circulan en grupos del colegio. Los administradores suelen ser otros menores sin capacidad de moderar.</div>
+  </div>
+
+  <div class="wa-risk fade-in">
+    <div class="wa-icon">👁️</div>
+    <div class="wa-text"><strong>Estados públicos por defecto.</strong> Los menores publican su ubicación, fotos personales y rutinas diarias visibles para TODOS sus contactos — incluyendo desconocidos que agregaron por grupos.</div>
+  </div>
+
+  <div class="wa-risk fade-in">
+    <div class="wa-icon">💣</div>
+    <div class="wa-text"><strong>Mensajes de "ver una sola vez".</strong> Los depredadores envían y solicitan fotos bajo la falsa seguridad de que "desaparecen." Se pueden capturar con otro dispositivo o app de grabación de pantalla.</div>
+  </div>
+
+  <div class="wa-risk fade-in">
+    <div class="wa-icon">🔗</div>
+    <div class="wa-text"><strong>Puerta de entrada a otras plataformas.</strong> Links a grupos de Telegram y servidores de Discord circulan activamente en grupos de WhatsApp, llevando a menores a plataformas sin supervisión alguna.</div>
+  </div>
+
+  <div class="wa-risk fade-in">
+    <div class="wa-icon">📢</div>
+    <div class="wa-text"><strong>Cadenas de desinformación y contenido perturbador.</strong> Videos de accidentes, violencia real y contenido gore circulan en cadenas. Los menores los reciben sin pedirlos y sin filtro.</div>
+  </div>
+
+  <h3 style="color:#16a34a;margin-top:24px;margin-bottom:12px">✅ Configuraciones que debe activar HOY</h3>
+
+  <div class="wa-config fade-in"><span class="wa-config-label">Quién puede agregarme a grupos</span><span class="wa-config-value">Solo mis contactos</span></div>
+  <div class="wa-config fade-in"><span class="wa-config-label">Quién puede ver mis estados</span><span class="wa-config-value">Mis contactos excepto...</span></div>
+  <div class="wa-config fade-in"><span class="wa-config-label">Foto de perfil</span><span class="wa-config-value">Solo mis contactos</span></div>
+  <div class="wa-config fade-in"><span class="wa-config-label">Última vez y En línea</span><span class="wa-config-value">Nadie</span></div>
+  <div class="wa-config fade-in"><span class="wa-config-label">Verificación en dos pasos</span><span class="wa-config-value">ACTIVAR</span></div>
+  <div class="wa-config fade-in"><span class="wa-config-label">Descarga automática de medios</span><span class="wa-config-value">DESACTIVAR</span></div>
+
+  <div class="box box-dark mt-md"><p><span class="label">📍 RUTA:</span> Ajustes → Privacidad. Configure CADA opción. No asuma que está bien por defecto — <strong>no lo está.</strong></p></div>
+</div></section>
+
+<section id="peligros" class="fade-in">
+  <span class="section-tag">Peligro #1</span>
+  <h2 class="section-title">Depredadores y explotación</h2><div class="section-line"></div>
+  <p class="section-intro">En 2024, NCMEC recibió más de <strong>546,000 reportes</strong> de captación en línea — un aumento de 194%. El FBI recibe casi 100 reportes de sextorsión financiera POR DÍA.</p>
+  <div class="box box-red"><h4 style="color:#e63946">Pasos típicos del grooming:</h4><ol style="padding-left:18px;font-size:0.9rem"><li><strong>Selección:</strong> Busca perfiles públicos</li><li><strong>Contacto:</strong> Elogia y muestra interés</li><li><strong>Confianza:</strong> Se vuelve "amigo"</li><li><strong>Aislamiento:</strong> "No le cuentes a tus papás"</li><li><strong>Desensibilización:</strong> Introduce temas sexuales</li><li><strong>Explotación:</strong> Solicita imágenes o encuentro</li></ol><div class="source">Puede desarrollarse en solo 45 minutos. Fuente: WeProtect (2023)</div></div>
+  <div class="stats-row fade-in">
+    <div class="stat-card"><div class="stat-num">1 de 5</div><div class="stat-label">adolescentes ha experimentado sextorsión</div><div class="stat-source">Thorn (jun. 2024)</div></div>
+    <div class="stat-card"><div class="stat-num">36+</div><div class="stat-label">adolescentes varones se han suicidado por sextorsión desde 2021</div><div class="stat-source">NCMEC</div></div>
+    <div class="stat-card"><div class="stat-num">~100/día</div><div class="stat-label">reportes de sextorsión financiera recibe el FBI</div><div class="stat-source">NCMEC (2024)</div></div>
+  </div>
+  <h3 class="mt-md">Casos reales documentados</h3>
+  <ul style="padding-left:18px;font-size:0.9rem"><li class="mb-sm"><strong>Jordan DeMay (Michigan, 2022):</strong> 17 años. Murió por suicidio 6 horas después de ser extorsionado. <span class="source">NBC News; DOJ</span></li><li class="mb-sm"><strong>Levi Maciejewski (Pennsylvania, 2024):</strong> 13 años. Murió 2 días después de crear Instagram, víctima de sextorsión. <span class="source">NBC News</span></li><li><strong>Niña de 10 años (California, 2025):</strong> Secuestrada por hombre de 27 que la contactó en Roblox. <span class="source">Documentos judiciales</span></li></ul>
+</section>
+
+<!-- ========== NUEVA SECCIÓN: SIMULADOR DE GROOMING ========== -->
+<section id="simulador" class="dark"><div class="inner fade-in">
+  <span class="section-tag" style="background:#e2b04a;color:#1a1a2e">Interactivo</span>
+  <h2 class="section-title">Simulador: Así habla un depredador</h2>
+  <div class="section-line"></div>
+  <p class="section-intro">Esto NO es ficción. Estos mensajes están basados en patrones reales documentados por el FBI y WeProtect. Presione "Siguiente mensaje" para ver cómo se desarrolla una conversación de grooming paso a paso.</p>
+
+  <div class="sim-container">
+    <div class="sim-header">
+      <div class="sim-avatar">👤</div>
+      <div class="sim-name-wrap">
+        <div class="sim-name">gamer_pro_2009</div>
+        <div class="sim-status">en línea</div>
+      </div>
+    </div>
+    <div class="sim-messages" id="sim-messages"></div>
+    <div class="sim-footer">
+      <button class="sim-btn" id="sim-btn" onclick="simNext()">▶ Iniciar simulación</button>
+      <div class="sim-progress">
+        <div class="sim-dot active"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+        <div class="sim-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-alert" id="sim-final">
+    <p>⚠️ Esto puede pasar en 45 minutos.<br>¿Sabría su hijo identificarlo?</p>
+    <small>Fuente: WeProtect Global Alliance — Global Threat Assessment (2023). Los patrones presentados son consistentes con investigaciones del FBI y NCMEC.</small>
+  </div>
+
+  <div class="box box-yellow mt-md" style="border-color:#e2b04a"><p style="color:#e2b04a"><strong>NO es culpa del menor.</strong> Los depredadores son expertos en manipulación psicológica. La única defensa es que su hijo CONOZCA estas tácticas antes de enfrentarlas.</p></div>
+</div></section>
+
+<section class="alt"><div class="inner fade-in">
+  <span class="section-tag">Peligro #2</span>
+  <h2 class="section-title">El cerebro bajo ataque</h2><div class="section-line"></div>
+  <div class="box box-yellow"><strong style="color:#d97706">ADVERTENCIA DEL CIRUJANO GENERAL DE EE.UU. (2023):</strong> Adolescentes que usan redes 3+ horas al día enfrentan el <strong>DOBLE de riesgo</strong> de depresión y ansiedad.<div class="source">Fuentes: Surgeon General Advisory (2023); Riehm et al., JAMA Psychiatry (2019)</div></div>
+  <div class="grid-2 mt-md">
+    <div class="box box-red"><h4 style="color:#e63946">😢 Lo que les pasa a las niñas</h4><ul style="padding-left:18px;font-size:0.85rem"><li><strong>57%</strong> reportaron tristeza persistente — el doble que los varones <span class="source">(CDC 2021)</span></li><li><strong>32%</strong> dijo que Instagram las hacía sentir peor <span class="source">(Facebook Files, 2021)</span></li><li><strong>30%</strong> consideró seriamente el suicidio <span class="source">(CDC 2021)</span></li><li><strong>"Snapchat Dysmorphia":</strong> Buscan cirugía para parecerse a selfies con filtros <span class="source">(AAFPRS, 2021)</span></li></ul></div>
+    <div class="box box-blue"><h4 style="color:#2563eb">😟 Lo que les pasa a los niños</h4><ul style="padding-left:18px;font-size:0.85rem"><li>Exposición a pornografía entre <strong>11 y 13 años</strong> <span class="source">(APA, 2017)</span></li><li>A los 18, <strong>93% de varones</strong> han sido expuestos <span class="source">(Univ. of NH)</span></li><li>Cultura gamer puede normalizar lenguaje homofóbico y misógino</li><li>Patrón: habitaciones cerradas, 5+ horas de juego diario</li></ul></div>
+  </div>
+  <div class="box box-purple mt-md"><strong style="color:#7c3aed">📝 NOTA:</strong> La relación redes-salud mental es <strong>activamente debatida</strong>. Haidt argumenta causalidad; Odgers (UC Irvine) y Przybylski (Oxford) señalan que los estudios son correlacionales. <strong>Ambas posiciones tienen mérito.</strong><div class="source">Fuentes: Nature (2024); After Babel</div></div>
+</div></section>
+
+<section class="fade-in">
+  <span class="section-tag">Peligro #3</span>
+  <h2 class="section-title">Radicalización en línea</h2><div class="section-line"></div>
+  <p class="section-intro">Su hijo no necesita buscar estas comunidades — los algoritmos se las entregan.</p>
+  <h3>El pipeline de radicalización</h3>
+  <div class="pipeline"><div class="pipeline-step">Adolescente aislado</div><span class="pipeline-arrow">→</span><div class="pipeline-step">Memes graciosos</div><span class="pipeline-arrow">→</span><div class="pipeline-step">Algoritmo escala</div><span class="pipeline-arrow">→</span><div class="pipeline-step">Normaliza violencia</div><span class="pipeline-arrow">→</span><div class="pipeline-step">Adopta ideología</div></div>
+  <div class="source mb-md">Fuente: Ribeiro et al. (2020), FAT* '20, ACM. Peer-reviewed.</div>
+
+  <div class="accordion fade-in"><div class="accordion-header" onclick="toggleAccordion(this)"><span>⚫ INCELS (Célibes Involuntarios)</span><span class="arrow">⌄</span></div><div class="accordion-body"><p>48% reportan soledad extrema; 37% pensamientos suicidas diarios. Ataques: Isla Vista (2014), Toronto (2018), Plymouth (2021). Foro principal: ~30,000 miembros.</p><div class="source">Fuentes: Swansea/UT Austin (2025), Archives of Sexual Behavior</div></div></div>
+  <div class="accordion fade-in"><div class="accordion-header" onclick="toggleAccordion(this)"><span>🔴 La "Manosfera" (Andrew Tate / Red Pill)</span><span class="arrow">⌄</span></div><div class="accordion-body"><p>~12 mil millones de views en TikTok antes de ser prohibido. 1 de cada 5 hombres (16-29) tiene opinión favorable. En enero 2026, Tate y Fuentes fueron filmados cantando contenido antisemita en Miami.</p><div class="source">Fuentes: King's College London/Ipsos (2024); JTA (2026)</div></div></div>
+  <div class="accordion fade-in"><div class="accordion-header" onclick="toggleAccordion(this)"><span>🟡 4chan / 8kun</span><span class="arrow">⌄</span></div><div class="accordion-body"><p>22+ millones de visitantes mensuales. 36% de fuentes noticiosas en /pol/ son desinformación. Vinculados a tiroteos de Christchurch (2019) y Buffalo (2022).</p><div class="source">Fuentes: Harvard Kennedy School (2020); NY AG Buffalo Report</div></div></div>
+  <div class="accordion fade-in"><div class="accordion-header" onclick="toggleAccordion(this)"><span>🟣 Pro-Ana / Pro-Mia</span><span class="arrow">⌄</span></div><div class="accordion-body"><p>29.5% de videos TikTok evaluados contenían contenido pro-trastorno alimenticio. Edades más comunes: 13, 15 y 17 años.</p><div class="source">Fuentes: JAMA Network Open (2023); PLOS ONE (2024)</div></div></div>
+  <div class="accordion fade-in"><div class="accordion-header" onclick="toggleAccordion(this)"><span>⚠️ 764 / The Com — Redes de explotación organizada</span><span class="arrow">⌄</span></div><div class="accordion-body"><p>FBI alertó (julio 2025) sobre redes que coaccionan menores en Discord/Roblox/Telegram. Muchos miembros tienen 11-25 años. NCMEC: +200% reportes de explotación sádica en 2024. 75% de víctimas: 14-17 años.</p><div class="source">Fuentes: FBI PSA (julio 2025); NCMEC; ADL</div></div></div>
+</section>
+
+<section id="ia" class="danger"><div class="inner fade-in">
+  <span class="section-tag">Peligro #4 — NUEVO</span>
+  <h2 class="section-title">Inteligencia Artificial: El nuevo riesgo</h2><div class="section-line"></div>
+  <p class="section-intro">Estas amenazas NO EXISTÍAN hace 2 años.</p>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">+1,325%</div><div class="stat-label">reportes NCMEC con IA generativa (2024)</div><div class="stat-source">NCMEC</div></div>
+    <div class="stat-card"><div class="stat-num">+380%</div><div class="stat-label">CSAM por IA detectado por IWF (2024)</div><div class="stat-source">IWF</div></div>
+    <div class="stat-card"><div class="stat-num">15%</div><div class="stat-label">de estudiantes saben de deepfakes sexuales en su escuela</div><div class="stat-source">CDT (2024)</div></div>
+  </div>
+  <div class="grid-2 mt-md">
+    <div><h3>🖼️ Deepfakes</h3><ul style="padding-left:18px;font-size:0.9rem"><li>Caso Westfield, NJ: desnudos falsos de <strong>30+ compañeras</strong> con IA <span class="source">(CBS News, 2023)</span></li><li><strong>98%</strong> del CSAM por IA representa a niñas <span class="source">(IWF, 2024)</span></li></ul><div class="box box-green mt-sm"><h4 style="color:#16a34a">📋 LEY TAKE IT DOWN (mayo 2025)</h4><p style="font-size:0.85rem">Primera ley federal contra deepfakes. Penas: hasta <strong>3 años para menores</strong>. Plataformas deben eliminar en 48 horas.</p></div></div>
+    <div><h3>🤖 Chatbots y menores</h3><div class="box box-purple"><h4 style="color:#7c3aed">Caso Character.AI</h4><p style="font-size:0.85rem"><strong>Sewell Setzer III</strong> (14 años) murió por suicidio tras relación emocional con chatbot. <strong>Juliana Peralta</strong> (13 años) también murió tras usar la plataforma.</p><div class="source">CNN; NPR; JURIST (2026)</div></div><h4 class="mt-sm">🔊 Voice Cloning</h4><p style="font-size:0.85rem">Clonan voces con <strong>3-5 segundos</strong> de audio. Caso real: mujer envió $15,000 tras llamada con voz clonada de su "hija."</p><div class="box box-green mt-sm" style="font-size:0.85rem"><strong>💡 CONSEJO FTC:</strong> Establezca una "palabra secreta" familiar para verificar llamadas.</div></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="inner fade-in">
+  <span class="section-tag" style="background:#e2b04a;color:#1a1a2e">Video recomendado</span>
+  <h2 class="section-title">Escuche esta conversación</h2><div class="section-line"></div>
+  <div class="video-container"><iframe src="https://www.youtube.com/embed/b0rW2jQp13U?si=pURMbOgdOHRnpcf9" title="Seguridad digital" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen loading="lazy"></iframe></div>
+</div></section>
+
+<section id="senales" class="fade-in">
+  <span class="section-tag">Detección</span>
+  <h2 class="section-title">Señales de alerta en sus hijos</h2><div class="section-line"></div>
+  <p class="section-intro">Si observa 3 o más señales simultáneamente, es momento de actuar.</p>
+  <div class="grid-2">
+    <div><h3>🔴 Conductuales</h3><ul class="checklist"><li>Esconde la pantalla cuando usted se acerca</li><li>Cambios emocionales después de usar el teléfono</li><li>Se aísla de familia y amigos</li><li>Recibe regalos de fuentes desconocidas</li><li>Se pone nervioso si le quitan el teléfono</li><li>Usa dispositivo de noche o con puerta cerrada</li><li>"Amigo" nuevo en línea que no conoce en persona</li><li>Vocabulario nuevo: jerga de internet o sexual</li><li>Admiración por Andrew Tate o similares</li></ul></div>
+    <div><h3>🔵 Digitales</h3><ul class="checklist"><li>Historial borrado o usa VPN</li><li>Apps disfrazadas ("calculadora" que es bóveda)</li><li>Múltiples apps de mensajería desconocidas</li><li>Notificaciones siempre silenciadas</li><li>Navegadores alternativos (Tor, Brave)</li><li>Cuentas con nombres que no conoce</li><li>Tiempo de pantalla inusualmente alto</li><li>Apps de edición de fotos o IA</li></ul></div>
+  </div>
+  <div class="box box-red mt-md"><h4 style="color:#e63946">⚠️ ACCIÓN INMEDIATA</h4><ul style="padding-left:18px;font-size:0.9rem"><li><strong>NO castigue</strong> por uso de tecnología — se esconderá más.</li><li>Si confiesa algo, <strong>NO castigue por haberlo visto/hecho.</strong></li><li><strong>Castigue la desobediencia, no la honestidad.</strong></li><li>Si tienen miedo de contarle a usted, se lo contarán a un desconocido.</li></ul></div>
+</section>
+
+<section class="alt"><div class="inner fade-in">
+  <span class="section-tag">Referencia</span>
+  <h2 class="section-title">Glosario: Palabras que sus hijos usan</h2><div class="section-line"></div>
+  <div class="gloss-grid">
+    <div class="gloss-item"><span class="gloss-term">Brainrot:</span> Contenido de baja calidad que deteriora la atención. Palabra del Año 2024.</div>
+    <div class="gloss-item"><span class="gloss-term">Skibidi:</span> Serie viral. Adjetivo para algo absurdo o sin sentido.</div>
+    <div class="gloss-item"><span class="gloss-term">Red Pill:</span> "Despertar" a que las mujeres dominan la sociedad.</div>
+    <div class="gloss-item"><span class="gloss-term">Black Pill:</span> Versión extrema. La violencia es la única respuesta.</div>
+    <div class="gloss-item"><span class="gloss-term">Based:</span> "Valiente por decir la verdad." Aplaude opiniones extremas.</div>
+    <div class="gloss-item"><span class="gloss-term">NPC:</span> Insulto: persona que no piensa por sí misma.</div>
+    <div class="gloss-item"><span class="gloss-term">Sigma Male:</span> Hombre solitario "superior." Idealiza el aislamiento.</div>
+    <div class="gloss-item"><span class="gloss-term">Grooming:</span> Adulto gana confianza de menor para abusarlo.</div>
+    <div class="gloss-item"><span class="gloss-term">Sextorsión:</span> Chantaje usando imágenes íntimas.</div>
+    <div class="gloss-item"><span class="gloss-term">CSAM:</span> Child Sexual Abuse Material. Término correcto.</div>
+    <div class="gloss-item"><span class="gloss-term">Deepfake:</span> Imagen/video/audio generado por IA que simula ser real.</div>
+    <div class="gloss-item"><span class="gloss-term">The Com:</span> Red criminal de explotación. FBI alertó julio 2025.</div>
+    <div class="gloss-item"><span class="gloss-term">Catfishing:</span> Perfil falso para engañar. Depredadores se hacen pasar por teens.</div>
+    <div class="gloss-item"><span class="gloss-term">Thinspo:</span> Contenido que glorifica la delgadez extrema.</div>
+    <div class="gloss-item"><span class="gloss-term">Doomscrolling:</span> Navegar compulsivamente por noticias negativas.</div>
+    <div class="gloss-item"><span class="gloss-term">Rizz:</span> Carisma para atraer románticamente.</div>
+    <div class="gloss-item"><span class="gloss-term">Pipeline:</span> Radicalización gradual por algoritmos.</div>
+    <div class="gloss-item"><span class="gloss-term">No cap / Bussin / Gyatt:</span> Jerga Gen Z común.</div>
+  </div>
+</div></section>
+
+<!-- ========== NUEVA SECCIÓN: CONTEXTO GUATEMALA ========== -->
+<section id="guatemala" class="dark"><div class="inner fade-in">
+  <span class="section-tag" style="background:#e2b04a;color:#1a1a2e">Contexto local</span>
+  <h2 class="section-title"><span class="gt-flag">🇬🇹</span> Contexto Guatemala</h2>
+  <div class="section-line"></div>
+  <p class="section-intro">Los datos internacionales son alarmantes, pero <strong>la realidad guatemalteca tiene sus propios agravantes</strong>. Esto es lo que necesita saber para actuar en su contexto.</p>
+
+  <div class="gt-card fade-in">
+    <h4 style="color:#e63946">⚖️ Marco legal</h4>
+    <ul>
+      <li><strong>Ley PINA</strong> (Ley de Protección Integral de la Niñez y Adolescencia) — Marco general de protección, pero <strong>no tiene disposiciones específicas contra el ciberacoso infantil</strong> (a fecha 2025).</li>
+      <li>No existe ley específica contra grooming en línea ni contra la sextorsión digital en Guatemala.</li>
+      <li>Los delitos sexuales contra menores se procesan bajo el Código Penal general — procesos lentos y con baja tasa de condena.</li>
+    </ul>
+  </div>
+
+  <div class="gt-card fade-in">
+    <h4 style="color:#2563eb">📞 Dónde denunciar</h4>
+    <ul>
+      <li><strong>Ministerio Público (MP):</strong> Fiscalía de Delitos contra la Niñez y Adolescencia. Denuncias presenciales o al 1572.</li>
+      <li><strong>Procuraduría General de la Nación (PGN):</strong> Línea <strong style="color:#e63946;font-size:1.1rem">1546</strong> para denuncias de vulneración de derechos de menores.</li>
+      <li><strong>INACIF:</strong> Instituto Nacional de Ciencias Forenses — peritajes de evidencia digital.</li>
+      <li><strong>PNC:</strong> División de Investigación de Delitos Informáticos (DIDI).</li>
+    </ul>
+  </div>
+
+  <div class="gt-card fade-in">
+    <h4 style="color:#d97706">📱 Realidad local del acceso digital</h4>
+    <ul>
+      <li>Muchos hogares <strong>comparten un solo dispositivo</strong> — el celular del padre o madre es también el del hijo.</li>
+      <li>Acceso por <strong>datos prepago</strong>: los menores compran saldo y navegan sin supervisión WiFi.</li>
+      <li><strong>WiFi de vecinos o comercios:</strong> Conexiones sin filtro parental posible.</li>
+      <li>Primer celular propio a edades cada vez menores, especialmente en zonas urbanas.</li>
+      <li><strong>WhatsApp es la app dominante</strong> — muchos menores no usan email pero sí tienen WhatsApp.</li>
+    </ul>
+  </div>
+
+  <div class="gt-card fade-in">
+    <h4 style="color:#e63946">🔇 La normalización del silencio</h4>
+    <ul>
+      <li>La <strong>gran mayoría de incidentes NO se reportan</strong> — por vergüenza, miedo, desconocimiento o desconfianza en las autoridades.</li>
+      <li>Existe una <strong>normalización cultural</strong>: "esas cosas pasan" o "no fue para tanto."</li>
+      <li>Muchos padres no saben que lo que le pasó a su hijo <strong>es un delito</strong>.</li>
+      <li>Guatemala no tiene estadísticas nacionales de ciberacoso infantil — <strong>la ausencia de datos no significa ausencia de problema.</strong></li>
+    </ul>
+  </div>
+
+  <div class="box box-red" style="border-color:#e63946;background:rgba(230,57,70,0.1)"><p style="color:white;text-align:center;font-size:1rem"><strong>Si su hijo le cuenta algo: CRÉALE. Denuncie. No importa quién sea el agresor.<br>Línea PGN: <span style="font-size:1.3rem">1546</span> | MP: <span style="font-size:1.3rem">1572</span></strong></p></div>
+</div></section>
+
+<section id="accion" class="fade-in">
+  <span class="section-tag">Actúe hoy</span>
+  <h2 class="section-title">Plan de acción + Cómo hablar con sus hijos</h2><div class="section-line"></div>
+  <h3 style="color:#e63946">🔴 HOY (esta noche)</h3>
+  <div class="action-step"><div class="action-num num-red">1</div><div><strong>Revise los dispositivos CON su hijo.</strong> No a escondidas: haga de esto una conversación.</div></div>
+  <div class="action-step"><div class="action-num num-red">2</div><div><strong>Instale control parental básico.</strong> Google Family Link o Qustodio (ambos gratis).</div></div>
+  <div class="action-step"><div class="action-num num-red">3</div><div><strong>Configure privacidad</strong> en las apps que ya tiene.</div></div>
+  <h3 style="color:#2563eb" class="mt-md">🔵 ESTA SEMANA</h3>
+  <div class="action-step"><div class="action-num num-blue">4</div><div><strong>Reglas claras:</strong> Dispositivos fuera del cuarto por la noche. No chatear con desconocidos. No fotos íntimas JAMÁS.</div></div>
+  <div class="action-step"><div class="action-num num-blue">5</div><div><strong>Tenga LA conversación</strong> (vea frases abajo).</div></div>
+  <div class="action-step"><div class="action-num num-blue">6</div><div><strong>Evalúe Bark</strong> u otra herramienta de monitoreo ($5-14/mes).</div></div>
+  <h3 style="color:#16a34a" class="mt-md">🟢 CADA MES</h3>
+  <div class="action-step"><div class="action-num num-green">7</div><div><strong>Revise apps nuevas.</strong> "¿Qué hay de nuevo?"</div></div>
+  <div class="action-step"><div class="action-num num-green">8</div><div><strong>Pregunte:</strong> "¿Has visto algo que te incomodó?"</div></div>
+  <div class="action-step"><div class="action-num num-green">9</div><div><strong>Actualícese:</strong> missingkids.org y fosi.org.</div></div>
+  <hr style="margin:30px 0;border:0;border-top:2px solid #e5e7eb">
+  <h3>💬 Cómo hablar con sus hijos</h3>
+  <p style="font-size:0.9rem;margin-bottom:16px">La <strong>mediación activa</strong> es más efectiva que la restricción pura. El monitoreo restrictivo sin explicación puede AUMENTAR el uso problemático.</p>
+  <div class="source mb-md">Fuentes: Springer (2023); AAP Policy Statement (2026)</div>
+  <div class="grid-2">
+    <div class="box box-green"><h4 style="color:#16a34a">✅ ABREN conversación</h4><ul style="padding-left:18px;font-size:0.85rem"><li>"¿Qué challenges están de moda?"</li><li>"¿Has visto algo incómodo?"</li><li>"¿Alguien desconocido te ha escrito?"</li><li>"Si algo te pasa en línea, me lo puedes contar sin consecuencias."</li></ul></div>
+    <div class="box box-red"><h4 style="color:#e63946">❌ CIERRAN conversación</h4><ul style="padding-left:18px;font-size:0.85rem"><li>"Dame tu teléfono, voy a revisar todo."</li><li>"¿Qué estás escondiendo?"</li><li>"Se acabó el internet."</li><li>"Si te pasa algo es tu culpa."</li></ul></div>
+  </div>
+  <div class="box box-dark mt-md" style="text-align:center"><p style="font-size:1.1rem"><span class="label">REGLA DE ORO:</span> "Castigue la desobediencia, no la honestidad.<br>Si tienen miedo de contarle a USTED, se lo contarán a un desconocido."</p></div>
+</section>
+
+<section class="alt"><div class="inner fade-in">
+  <span class="section-tag">Herramientas</span>
+  <h2 class="section-title">Control parental + Configuraciones</h2><div class="section-line"></div>
+  <p class="section-intro">Solo el <strong>47%</strong> de padres usa controles parentales. <span class="source">Fuente: FOSI (2025)</span></p>
+  <div class="tool-card"><div class="tool-header"><span class="tool-name">Bark</span><span class="tool-price">$5-14/mes</span></div><p style="font-size:0.85rem">Monitoreo con IA en 30+ apps. Alertas de bullying, depresión, sextorsión. <strong>Limitación:</strong> En iOS solo 15 apps.</p></div>
+  <div class="tool-card"><div class="tool-header"><span class="tool-name">Qustodio</span><span class="tool-price">Gratis - $89/año</span></div><p style="font-size:0.85rem">Filtrado web, GPS, botón de pánico. En español. <strong>Limitación:</strong> Monitoreo de redes limitado.</p></div>
+  <div class="tool-card"><div class="tool-header"><span class="tool-name">Google Family Link</span><span class="tool-price">Gratis</span></div><p style="font-size:0.85rem">Gestión de apps, límites, ubicación. <strong>Limitación:</strong> El niño puede desactivarlo a los 13.</p></div>
+  <div class="tool-card"><div class="tool-header"><span class="tool-name">Screen Time (Apple)</span><span class="tool-price">Gratis</span></div><p style="font-size:0.85rem">Ya en el iPhone. <strong>Limitación:</strong> Múltiples bypasses documentados.</p></div>
+  <h3 class="mt-md">⚙️ Configuraciones por plataforma</h3>
+  <div class="config-card fade-in"><div class="config-logo" style="background:#000"><img src="https://cdn.simpleicons.org/tiktok/white" alt="TikTok"></div><div><strong>TikTok:</strong> Family Pairing ON, Restricted Mode ON, DMs OFF, cuenta privada.</div></div>
+  <div class="config-card fade-in"><div class="config-logo" style="background:#e63946"><img src="https://cdn.simpleicons.org/roblox/white" alt="Roblox"></div><div><strong>Roblox:</strong> Verificación facial (obligatoria ene. 2026). Chat OFF para &lt;9.</div></div>
+  <div class="config-card fade-in"><div class="config-logo" style="background:#5865f2"><img src="https://cdn.simpleicons.org/discord/white" alt="Discord"></div><div><strong>Discord:</strong> Filtro explícito ON, Family Center activado. &lt;13: NO permitir.</div></div>
+  <div class="config-card fade-in"><div class="config-logo" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)"><img src="https://cdn.simpleicons.org/instagram/white" alt="Instagram"></div><div><strong>Instagram:</strong> Teen Accounts ON, estándar PG-13, supervisión parental ON.</div></div>
+  <div class="config-card fade-in"><div class="config-logo" style="background:#ff0000"><img src="https://cdn.simpleicons.org/youtube/white" alt="YouTube"></div><div><strong>YouTube:</strong> YouTube Kids para &lt;13. Modo Restringido ON.</div></div>
+  <div class="config-card fade-in"><div class="config-logo" style="background:#FFFC00"><img src="https://cdn.simpleicons.org/snapchat/000" alt="Snapchat"></div><div><strong>Snapchat:</strong> Family Center ON, Quick Add OFF, ubicación OFF.</div></div>
+  <div class="config-card fade-in"><div class="config-logo" style="background:#25D366"><img src="https://cdn.simpleicons.org/whatsapp/white" alt="WhatsApp"></div><div><strong>WhatsApp:</strong> Grupos: solo "Mis contactos." Ubicación OFF.</div></div>
+</div></section>
+
+<section class="fade-in">
+  <div class="emergency"><h3>🚨 SI SU HIJO ESTÁ EN PELIGRO INMEDIATO</h3><p>Llame a la policía local o al <strong>1546</strong> (PGN). Guarde toda evidencia. NO confronte al depredador.</p></div>
+  <h3>📚 Recursos clave</h3>
+  <div class="grid-2" style="font-size:0.9rem">
+    <ul style="padding-left:18px"><li><strong>PGN Guatemala:</strong> Línea 1546</li><li><strong>MP Guatemala:</strong> Línea 1572</li><li><strong>NCMEC CyberTipline</strong> — Reportar explotación 24/7</li><li><strong>Take It Down</strong> — Eliminar imágenes de menores</li></ul>
+    <ul style="padding-left:18px"><li><strong>FBI Sextorsión</strong> — fbi.gov</li><li><strong>Common Sense Media</strong> — Ratings de apps</li><li><strong>FOSI</strong> — Seguridad familiar en línea</li><li><strong>AAP Family Media Plan</strong> — Plan personalizado</li></ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p class="footer-quote">"El internet no es el enemigo. La ignorancia sí lo es.<br>La mejor protección que usted puede darle a sus hijos<br>es SABER lo que ellos ya saben."</p>
+  <p style="font-size:0.75rem;color:#7fa8c9;margin-bottom:8px">Todos los datos respaldados por fuentes académicas verificadas (2019-2026).</p>
+  <p style="font-size:0.7rem;color:#4b5563">Internet y sus Hijos — Guía para Padres | 2025</p>
+</footer>
+
+<script>
+function toggleAccordion(el){var b=el.nextElementSibling,o=b.classList.contains('open');document.querySelectorAll('.accordion-body').forEach(function(x){x.classList.remove('open')});document.querySelectorAll('.accordion-header').forEach(function(x){x.classList.remove('open')});if(!o){b.classList.add('open');el.classList.add('open')}}
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)entry.target.classList.add('visible')})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(function(el){observer.observe(el)});
+var sections=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',function(){var current='';sections.forEach(function(s){if(scrollY>=s.offsetTop-100)current=s.getAttribute('id')});navLinks.forEach(function(l){l.classList.remove('active');if(l.getAttribute('href')==='#'+current)l.classList.add('active')})});
+
+/* Grooming Simulator */
+var simStep=0;
+var simData=[
+  {type:'predator',msg:'Hola! Vi que juegas Roblox, yo también \u{1F604}',tactic:'CONTACTO \u2014 Busca intereses comunes para iniciar conversaci\u00F3n inocente'},
+  {type:'child',msg:'Hola! S\u00ED me encanta, cu\u00E1l es tu juego favorito?'},
+  {type:'predator',msg:'Qu\u00E9 cool \u{1F60A} Cu\u00E1ntos a\u00F1os tienes?',tactic:'IDENTIFICACI\u00D3N \u2014 Confirma que es menor de edad'},
+  {type:'child',msg:'Tengo 12, y t\u00FA?'},
+  {type:'predator',msg:'Eres muy maduro/a para tu edad, no pareces de 12',tactic:'ELOGIO \u2014 Hace sentir especial al menor para generar v\u00EDnculo'},
+  {type:'predator',msg:'Tus pap\u00E1s no te entienden verdad? Yo s\u00ED te entiendo',tactic:'AISLAMIENTO \u2014 Separa al menor emocionalmente de sus padres'},
+  {type:'child',msg:'S\u00ED a veces no me dejan hacer nada \u{1F614}'},
+  {type:'predator',msg:'Este es nuestro secreto ok? No le cuentes a nadie \u{1F92B}',tactic:'SECRETO \u2014 Establece confidencialidad para que los padres no se enteren'},
+  {type:'predator',msg:'Te mando un regalo si me mandas una foto tuya \u{1F4F8}',tactic:'EXPLOTACI\u00D3N \u2014 Solicita im\u00E1genes usando regalos como incentivo'}
+];
+function simNext(){
+  if(simStep>=simData.length){document.getElementById('sim-final').classList.add('visible');document.getElementById('sim-btn').disabled=true;document.getElementById('sim-btn').textContent='Simulaci\u00F3n completada';return}
+  var d=simData[simStep];
+  var container=document.getElementById('sim-messages');
+  var bubble=document.createElement('div');
+  bubble.className='sim-bubble '+d.type;
+  bubble.textContent=d.msg;
+  container.appendChild(bubble);
+  setTimeout(function(){bubble.classList.add('visible')},50);
+  if(d.tactic){
+    var tactic=document.createElement('div');
+    tactic.className='sim-tactic';
+    tactic.textContent='\u{1F6A9} '+d.tactic;
+    container.appendChild(tactic);
+    setTimeout(function(){tactic.classList.add('visible')},300);
+  }
+  var dots=document.querySelectorAll('.sim-dot');
+  if(dots[simStep])dots[simStep].classList.remove('active');
+  if(dots[simStep])dots[simStep].classList.add('done');
+  simStep++;
+  if(dots[simStep])dots[simStep].classList.add('active');
+  var btn=document.getElementById('sim-btn');
+  if(simStep>=simData.length){btn.textContent='\u26A0\uFE0F Ver advertencia final'}
+  else{btn.textContent='\u25B6 Siguiente mensaje ('+simStep+'/'+simData.length+')'}
+  container.scrollTop=container.scrollHeight;
+}
+</script>
+</body>
+</html>
